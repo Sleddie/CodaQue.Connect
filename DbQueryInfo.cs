@@ -7,8 +7,22 @@ namespace CodaQue.Connect
     /// <inheritdoc/>
     public class DbQueryInfo : QueryInfo, IValidatableObject
     {
+        /// <summary>Initializes a new database query information instance.</summary>
+        /// <param name="connectionInfo">The connection information associated with the database query.</param>
+        /// <param name="text">The text of the database query.</param>
+        public DbQueryInfo(
+            ConnectionInfo? connectionInfo = null,
+            string? text = null)
+            : base(text ?? "")
+        {
+            if (!(connectionInfo is null))
+            {
+                ConnectionInfo = connectionInfo;
+            }
+        }
+
         /// <summary>Initializes a new database query information instance with specified text.</summary>
-        /// <param name="text">The text of the query.</param>
+        /// <param name="text">The text of the database query.</param>
         public DbQueryInfo(string text) : base(text) { }
 
         /// <summary>Gets or sets the connection information.</summary>
