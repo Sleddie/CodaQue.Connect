@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>net6.0;net5.0;netcoreapp3.0;netstandard2.1</TargetFrameworks>
+    <TargetFrameworks>net10.0;net6.0;net5.0;netcoreapp3.0;netstandard2.1</TargetFrameworks>
     <ImplicitUsings>disable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <Version>1.0.1</Version>
@@ -18,7 +18,7 @@ New name for the project (equivalent to EcoSQL.Connect v2.0.1).</PackageReleaseN
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="CodaQue.Request" Version="1.0.1" />
+    <PackageReference Include="CodaQue.Request" Version="1.0.2" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETStandard'">
