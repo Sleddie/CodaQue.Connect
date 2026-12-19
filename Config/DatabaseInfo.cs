@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 
@@ -8,19 +7,28 @@ namespace CodaQue.Connect.Config
     /// <summary>Represents the information about a database.</summary>
     public class DatabaseInfo : IValidatableObject, IJsonOnDeserialized
     {
+        /// <summary>The name of the database.</summary>
+        protected string _name;
+        /// <summary>The database server information.</summary>
+        protected ServerInfo? _server;
         /// <summary>The database schemas.</summary>
-        private readonly Dictionary<string, SchemaInfo> _schemas = new Dictionary<string, SchemaInfo>();
-        /// <summary>The cached read-only view of the database schemas.</summary>
-        private ReadOnlyDictionary<string, SchemaInfo>? _readOnlySchemas;
+        protected Dictionary<string, SchemaInfo> _schemas = new Dictionary<string, SchemaInfo>();
+        /// <summary>The database default schema.</summary>
+        protected SchemaInfo? _defaultSchema;
         /// <summary>The name of the database default schema.</summary>
-        private string? _defaultSchemaName;
+        protected string? _defaultSchemaName;
 
         /// <summary>Initializes a database information instance with the specified name.</summary>
         /// <param name="name">The name of the database.</param>
+        /// <param name="server">The database server information.</param>
         /// <param name="schemas">A dictionary of the database schemas.</param>
-        public DatabaseInfo(string name, IDictionary<string, SchemaInfo>? schemas = null)
+        public DatabaseInfo(
+            string name,
+            ServerInfo? server = null,
+            IDictionary<string, SchemaInfo>? schemas = null)
         {
-            Name = name;
+            _name = name;
+            _server = server;
 
             if (!(schemas is null))
             {
@@ -29,25 +37,40 @@ namespace CodaQue.Connect.Config
         }
 
         /// <summary>Gets or sets the name of the database.</summary>
-        public string Name { get; set; }
-
-        /// <summary>Gets the schemas of the database.</summary>
-        public IReadOnlyDictionary<string, SchemaInfo> Schemas
+        public string Name
         {
-            get => _readOnlySchemas ??= new ReadOnlyDictionary<string, SchemaInfo>(_schemas);
+            get => _name;
+            set => _name = value;
         }
 
+        /// <summary>Gets or sets the database server information.</summary>
+        public ServerInfo? Server
+        {
+            get => _server;
+            set => _server = value;
+        }
+
+        /// <summary>Gets the schemas of the database.</summary>
+        public IDictionary<string, SchemaInfo> Schemas
+        {
+            get => _schemas;
+            set => _schemas = value is null
+                ? new Dictionary<string, SchemaInfo>()
+                : new Dictionary<string, SchemaInfo>(value);
+        }
+
+        /// <summary>Gets or sets the default schema of the database.</summary>
+        public SchemaInfo? DefaultSchema
+        {
+            get => _defaultSchema;
+            set => _defaultSchema = value;
+        }
         /// <summary>Gets or sets the name of the database default schema.</summary>
         public string? DefaultSchemaName
         {
             get => DefaultSchema?.Name ?? _defaultSchemaName;
             set => _defaultSchemaName = value;
         }
-        /// <summary>Gets or sets the default schema of the database.</summary>
-        public SchemaInfo? DefaultSchema { get; set; }
-
-        /// <summary>Gets or sets the database server information.</summary>
-        public ServerInfo? Server { get; protected internal set; }
 
         /// <summary>Validates the database information properties.</summary>
         /// <param name="validationContext">The validation context.</param>

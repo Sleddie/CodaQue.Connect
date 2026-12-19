@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.ComponentModel.DataAnnotations;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json.Serialization;
@@ -10,21 +9,31 @@ namespace CodaQue.Connect.Config
     /// <summary>Represents the information about a server.</summary>
     public class ServerInfo : IValidatableObject, IJsonOnDeserialized
     {
+        /// <summary>The name of the servver.</summary>
+        protected string? _name;
+        /// <summary>The server host name or ip-address.</summary>
+        protected string _host;
+        /// <summary>The port number.</summary>
+        protected int? _port;
         /// <summary>The server databases.</summary>
-        private readonly Dictionary<string, DatabaseInfo> _databases = new Dictionary<string, DatabaseInfo>();
-        /// <summary>The cached read-only view of the server databases.</summary>
-        private ReadOnlyDictionary<string, DatabaseInfo>? _readOnlyDatabases;
-        /// <summary>The name of the server.</summary>
-        private string? _name;
+        protected Dictionary<string, DatabaseInfo> _databases = new Dictionary<string, DatabaseInfo>();
+        /// <summary>The server service database.</summary>
+        protected DatabaseInfo? _serviceDatabase;
         /// <summary>The name of the server service database.</summary>
-        private string? _serviceDatabaseName;
+        protected string? _serviceDatabaseName;
 
         /// <summary>Initializes a database information instance with the specified name.</summary>
-        /// <param name="name">The name of the server.</param>
+        /// <param name="host">The server host name or ip-address.</param>
+        /// <param name="port">The server port number.</param>
         /// <param name="databases">A dictionary of the server databases.</param>
-        public ServerInfo(string name, IDictionary<string, DatabaseInfo>? databases = null)
+        public ServerInfo(string host, int? port = null, IDictionary<string, DatabaseInfo>? databases = null)
         {
-            Name = name;
+            _host = host;
+
+            if (!(port is null))
+            {
+                _port = port;
+            }
 
             if (!(databases is null))
             {
@@ -40,27 +49,43 @@ namespace CodaQue.Connect.Config
         }
 
         /// <summary>Gets or sets the host name or ip-address of the server.</summary>
-        public string? Host { get; set; }
+        public string Host
+        {
+            get => _host;
+            set => _host = value;
+        }
         /// <summary>Gets or sets the port of the server.</summary>
-        public int? Port { get; set; }
-
+        public int? Port
+        {
+            get => _port;
+            set => _port = value;
+        }
         /// <summary>Gets the <see cref="Host"/> and <see cref="Port"/> as a string in the format "host:port".</summary>
-        public string HostPort => $"{Host}:{Port}";
+        public string HostPort => Port is null
+            ? $"{Host}"
+            : $"{Host}:{Port}";
 
         /// <summary>Gets the databases of the server.</summary>
-        public IReadOnlyDictionary<string, DatabaseInfo> Databases
+        public IDictionary<string, DatabaseInfo> Databases
         {
-            get => _readOnlyDatabases ??= new ReadOnlyDictionary<string, DatabaseInfo>(_databases);
+            get => _databases;
+            set => _databases = value is null
+                ? new Dictionary<string, DatabaseInfo>()
+                : new Dictionary<string, DatabaseInfo>(value);
         }
 
+        /// <summary>Gets or sets the service database of the server.</summary>
+        public DatabaseInfo? ServiceDatabase
+        {
+            get => _serviceDatabase;
+            set => _serviceDatabase = value;
+        }
         /// <summary>Gets or sets the name of the service database.</summary>
         public string? ServiceDatabaseName
         {
             get => ServiceDatabase?.Name ?? _serviceDatabaseName;
             set => _serviceDatabaseName = value;
         }
-        /// <summary>Gets or sets the service database of the server.</summary>
-        public DatabaseInfo? ServiceDatabase { get; set; }
 
         /// <summary>Returns a string that represents the server.</summary>
         public override string ToString() => Name;

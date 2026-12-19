@@ -7,18 +7,33 @@ namespace CodaQue.Connect.Config
     /// <summary>Represents the information about a schema.</summary>
     public class SchemaInfo : IValidatableObject, IJsonOnDeserialized
     {
+        /// <summary>The name of the schema.</summary>
+        protected string _name;
+        /// <summary>The database which the schema is a part of.</summary>
+        protected DatabaseInfo? _database;
+
         /// <summary>Initializes a database schema information instance with the specified name.</summary>
         /// <param name="name">The name of the schema.</param>
-        public SchemaInfo(string name)
+        /// <param name="database">The database which the schema is a part of.</param>
+        public SchemaInfo(string name, DatabaseInfo? database = null)
         {
-            Name = name;
+            _name = name;
+            _database = database;
         }
 
         /// <summary>Gets or sets the name of the schema.</summary>
-        public string Name { get; set; }
+        public string Name
+        {
+            get => _name;
+            set => _name = value;
+        }
 
         /// <summary>Gets or sets the database information.</summary>
-        public DatabaseInfo? Database { get; protected internal set; }
+        public DatabaseInfo? Database
+        {
+            get => _database;
+            set => _database = value;
+        }
 
         /// <summary>Validates the schema information properties.</summary>
         /// <param name="validationContext">The validation context.</param>
