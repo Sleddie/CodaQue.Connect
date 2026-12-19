@@ -4,7 +4,7 @@
     <TargetFrameworks>net10.0;net6.0;net5.0;netcoreapp3.0;netstandard2.1</TargetFrameworks>
     <ImplicitUsings>disable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <Version>1.0.1</Version>
+    <Version>1.0.2</Version>
     <Authors>Sleddie</Authors>
     <Copyright>Copyright (c) 2026 Sleddie</Copyright>
     <PackageReadmeFile>README.md</PackageReadmeFile>
@@ -12,8 +12,9 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
     <PackageProjectUrl>https://github.com/Sleddie/CodaQue.Connect</PackageProjectUrl>
-    <PackageReleaseNotes># v1.0.1
-New name for the project (equivalent to EcoSQL.Connect v2.0.1).</PackageReleaseNotes>
+    <PackageReleaseNotes># v1.0.2
+Added .NET 10.0 as target framework.
+Simpified API for database configuration classes.</PackageReleaseNotes>
     <PackageTags>codaque;sql;query;database;database-config</PackageTags>
   </PropertyGroup>
 
