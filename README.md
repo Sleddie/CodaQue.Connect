@@ -27,7 +27,6 @@ Contains:
 | Package | Version | Applicable target frameworks |
 |---|---:|---|
 | [CodaQue.Request](https://www.nuget.org/packages/CodaQue.Request) | 1.0.2 | all supported |
-| [System.ComponentModel.Annotations](https://www.nuget.org/packages/System.ComponentModel.Annotations) | 5.0.0 | `.NET Standard`\* |
 | [System.Text.Json](https://www.nuget.org/packages/System.Text.Json) | 11.0.1 | `.NET Standard`\*, `.NET Core`\*\*, `.NET` < 6.0\*\*\* |
  
 \* **`.NET Standard`** - target frameworks with `'.NETStandard'` identifier.  

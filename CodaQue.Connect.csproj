@@ -22,16 +22,11 @@ Simpified API for database configuration classes.</PackageReleaseNotes>
     <PackageReference Include="CodaQue.Request" Version="1.0.2" />
   </ItemGroup>
 
-  <ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETStandard'">
-    <PackageReference Include="System.ComponentModel.Annotations" Version="5.0.0" />
+  <ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETStandard' OR
+             ('$(TargetFrameworkIdentifier)' == '.NETCoreApp' AND $([MSBuild]::VersionLessThan('$(TargetFrameworkVersion)', '6.0')))">
     <PackageReference Include="System.Text.Json" Version="11.0.1" />
   </ItemGroup>
   
-  <ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp' AND
-                      $([MSBuild]::VersionLessThan('$(TargetFrameworkVersion)', '6.0'))">
-    <PackageReference Include="System.Text.Json" Version="11.0.1" />
-  </ItemGroup>
-
   <ItemGroup>
     <None Include="README.md">
       <Pack>True</Pack>
