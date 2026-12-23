@@ -88,7 +88,8 @@ namespace CodaQue.Connect.Config
         }
 
         /// <summary>Returns a string that represents the server.</summary>
-        public override string ToString() => Name;
+        public override string ToString() =>
+            Name.Equals(HostPort) ? HostPort : $"{Name} ({HostPort})";
 
         /// <summary>Validates the server information properties.</summary>
         /// <param name="validationContext">The validation context.</param>
